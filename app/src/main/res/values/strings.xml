@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">NEXO</string>
+    <string name="a11y_desc">يسمح لـ NEXO بالتحكم فالهاتف بالصوت (رجوع، رئيسية، قفل الشاشة...) والتقاط ضغطتين على زر رفع الصوت.</string>
+</resources>
