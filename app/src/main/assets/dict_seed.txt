@@ -1,0 +1,1105 @@
+دير|verb|DO
+ديرلي|verb|DO
+ديرليا|verb|DO
+دار|verb|DO
+ديري|verb|DO
+ديريلي|verb|DO
+ديرو|verb|DO
+ديروليا|verb|DO
+ديرنا|verb|DO
+ديرلنا|verb|DO
+ودير|verb|DO
+وديري|verb|DO
+وديرو|verb|DO
+اعمل|verb|DO
+اعمللي|verb|DO
+اعملو|verb|DO
+سوي|verb|DO
+فيع|verb|DO
+حل|verb|OPEN
+حللي|verb|OPEN
+حلي|verb|OPEN
+حلو|verb|OPEN
+وحل|verb|OPEN
+وحلي|verb|OPEN
+وحلو|verb|OPEN
+افتح|verb|OPEN
+افتحلي|verb|OPEN
+افتحي|verb|OPEN
+افتحو|verb|OPEN
+وافتح|verb|OPEN
+وافتحي|verb|OPEN
+وافتحو|verb|OPEN
+دخل|verb|OPEN
+دخلني|verb|OPEN
+دخلي|verb|OPEN
+دخلو|verb|OPEN
+ودخل|verb|OPEN
+ودخلو|verb|OPEN
+اوفر|verb|OPEN
+اوفرلي|verb|OPEN
+اوفرو|verb|OPEN
+اوبن|verb|OPEN
+اوبنلي|verb|OPEN
+اوبنو|verb|OPEN
+سد|verb|CLOSE
+سدلي|verb|CLOSE
+سدي|verb|CLOSE
+سدو|verb|CLOSE
+وسد|verb|CLOSE
+وسدي|verb|CLOSE
+وسدو|verb|CLOSE
+قفل|verb|CLOSE
+قفلي|verb|CLOSE
+قفلو|verb|CLOSE
+وقفل|verb|CLOSE
+وقفلو|verb|CLOSE
+سور|verb|CLOSE
+سوري|verb|CLOSE
+سورو|verb|CLOSE
+وسور|verb|CLOSE
+اغلق|verb|CLOSE
+اغلقي|verb|CLOSE
+اغلقو|verb|CLOSE
+فيرمي|verb|CLOSE
+كلوز|verb|CLOSE
+شعل|verb|ON
+شعللي|verb|ON
+شعلي|verb|ON
+شعلو|verb|ON
+وشعل|verb|ON
+وشعلي|verb|ON
+وشعلو|verb|ON
+ولع|verb|ON
+ولعي|verb|ON
+ولعو|verb|ON
+وولع|verb|ON
+فعل|verb|ON
+فعلي|verb|ON
+فعلو|verb|ON
+وفعل|verb|ON
+وفعلو|verb|ON
+شغل|verb|ON
+شغلي|verb|ON
+شغلو|verb|ON
+وشغل|verb|ON
+انطلق|verb|ON
+اطلق|verb|ON
+اطلقي|verb|ON
+اطلقو|verb|ON
+اكتيفيلي|verb|ON
+اكتيفيو|verb|ON
+اليم|verb|ON
+اليمو|verb|ON
+طفي|verb|OFF
+طفيلي|verb|OFF
+طفيها|verb|OFF
+طفيو|verb|OFF
+وطفي|verb|OFF
+وطفيو|verb|OFF
+وقف|verb|OFF
+وقفي|verb|OFF
+وقفو|verb|OFF
+ووقف|verb|OFF
+عطل|verb|OFF
+عطلي|verb|OFF
+عطلو|verb|OFF
+وعطل|verb|OFF
+حبس|verb|OFF
+حبسي|verb|OFF
+حبسو|verb|OFF
+وحبس|verb|OFF
+اطفي|verb|OFF
+اطفيلي|verb|OFF
+اطفيو|verb|OFF
+ديزاكتيفيلي|verb|OFF
+ديزاكتيفيو|verb|OFF
+ايطاندو|verb|OFF
+ستوبي|verb|OFF
+ستوبيلي|verb|OFF
+ستوبيو|verb|OFF
+عيط|verb|CALL
+عيطلي|verb|CALL
+عيطي|verb|CALL
+عيطو|verb|CALL
+وعيط|verb|CALL
+وعيطو|verb|CALL
+كلم|verb|CALL
+كلملي|verb|CALL
+كلمي|verb|CALL
+كلمو|verb|CALL
+وكلم|verb|CALL
+اتصل|verb|CALL
+اتصلي|verb|CALL
+اتصلو|verb|CALL
+واتصل|verb|CALL
+صوني|verb|CALL
+صونيلي|verb|CALL
+صونيو|verb|CALL
+ابيل|verb|CALL
+ابيلي|verb|CALL
+ابيلو|verb|CALL
+صيفط|verb|SEND
+صيفطلي|verb|SEND
+صيفطي|verb|SEND
+صيفطو|verb|SEND
+وصيفط|verb|SEND
+وصيفطو|verb|SEND
+ارسل|verb|SEND
+ارسلي|verb|SEND
+ارسلو|verb|SEND
+وارسل|verb|SEND
+بعث|verb|SEND
+ابعث|verb|SEND
+ابعثي|verb|SEND
+ابعثو|verb|SEND
+وابعث|verb|SEND
+انفوايي|verb|SEND
+انفواييلي|verb|SEND
+انفواييو|verb|SEND
+سيند|verb|SEND
+سيندلي|verb|SEND
+سيندو|verb|SEND
+طلع|verb|UP
+طلعلي|verb|UP
+طلعي|verb|UP
+طلعو|verb|UP
+وطلع|verb|UP
+وطلعو|verb|UP
+زيد|verb|UP
+زيدلي|verb|UP
+زيدي|verb|UP
+زيدو|verb|UP
+وزيد|verb|UP
+وزيدو|verb|UP
+ارفع|verb|UP
+ارفعي|verb|UP
+ارفعو|verb|UP
+اوغمونطي|verb|UP
+اوغمونطيلي|verb|UP
+اوغمونطيو|verb|UP
+هبط|verb|DOWN
+هبطلي|verb|DOWN
+هبطي|verb|DOWN
+هبطو|verb|DOWN
+وهبط|verb|DOWN
+وهبطو|verb|DOWN
+نقص|verb|DOWN
+نقصلي|verb|DOWN
+نقصي|verb|DOWN
+نقصو|verb|DOWN
+ونقص|verb|DOWN
+ونقصو|verb|DOWN
+نزل|verb|DOWN
+نزلي|verb|DOWN
+نزلو|verb|DOWN
+ونزل|verb|DOWN
+اخفض|verb|DOWN
+اخفضي|verb|DOWN
+اخفضو|verb|DOWN
+ديمينوي|verb|DOWN
+ديمينويلي|verb|DOWN
+ديمينويو|verb|DOWN
+داون|verb|DOWN
+داونلي|verb|DOWN
+داونو|verb|DOWN
+حط|verb|SET
+حطلي|verb|SET
+حطي|verb|SET
+حطو|verb|SET
+وحط|verb|SET
+ضبط|verb|SET
+ضبطلي|verb|SET
+ضبطي|verb|SET
+ضبطو|verb|SET
+وضبط|verb|SET
+حدد|verb|SET
+حددي|verb|SET
+حددو|verb|SET
+عين|verb|SET
+عيني|verb|SET
+عينو|verb|SET
+ريكل|verb|SET
+ريكلي|verb|SET
+ريكليلي|verb|SET
+ريكليو|verb|SET
+سيت|verb|SET
+سيتلي|verb|SET
+سيتو|verb|SET
+وري|verb|SHOW
+وريلي|verb|SHOW
+وريو|verb|SHOW
+ووري|verb|SHOW
+بين|verb|SHOW
+بيني|verb|SHOW
+بينو|verb|SHOW
+وبين|verb|SHOW
+عرض|verb|SHOW
+اعرض|verb|SHOW
+اعرضي|verb|SHOW
+اعرضو|verb|SHOW
+اظهر|verb|SHOW
+اظهري|verb|SHOW
+اظهرو|verb|SHOW
+مونطري|verb|SHOW
+مونطريلي|verb|SHOW
+مونطريو|verb|SHOW
+قلب|verb|SEARCH
+قلبلي|verb|SEARCH
+قلبي|verb|SEARCH
+قلبو|verb|SEARCH
+وقلب|verb|SEARCH
+لقا|verb|SEARCH
+لقي|verb|SEARCH
+لقالي|verb|SEARCH
+لقاو|verb|SEARCH
+ولقا|verb|SEARCH
+بحث|verb|SEARCH
+ابحث|verb|SEARCH
+ابحثي|verb|SEARCH
+ابحثو|verb|SEARCH
+وابحث|verb|SEARCH
+فتش|verb|SEARCH
+فتشي|verb|SEARCH
+فتشو|verb|SEARCH
+شيرش|verb|SEARCH
+شيرشلي|verb|SEARCH
+شيرشو|verb|SEARCH
+شيرشي|verb|SEARCH
+روشيرشي|verb|SEARCH
+روشيرشيلي|verb|SEARCH
+روشيرشيو|verb|SEARCH
+بلاي|verb|PLAY
+لانسي|verb|PLAY
+لانسيه|verb|PLAY
+لانسيلي|verb|PLAY
+لانسيلو|verb|PLAY
+ولانسي|verb|PLAY
+اعزف|verb|PLAY
+اعزفي|verb|PLAY
+اعزفو|verb|PLAY
+بوزي|verb|PAUSE
+بوزيلي|verb|PAUSE
+بوزيو|verb|PAUSE
+وبوزي|verb|PAUSE
+بوز|verb|PAUSE
+بوزو|verb|PAUSE
+ميتروبوز|verb|PAUSE
+الجاي|verb|NEXT
+ليبعد|verb|NEXT
+التالي|verb|NEXT
+تالي|verb|NEXT
+سويفون|verb|NEXT
+سويفونط|verb|NEXT
+دوز|verb|NEXT
+دوزي|verb|NEXT
+دوزو|verb|NEXT
+ودوز|verb|NEXT
+اليقبل|verb|PREV
+ليقبل|verb|PREV
+السابق|verb|PREV
+سابق|verb|PREV
+بريسيدون|verb|PREV
+بريفيوس|verb|PREV
+بريفيوسلي|verb|PREV
+بريفيوسو|verb|PREV
+ضغط|verb|CLICK
+اضغط|verb|CLICK
+اضغطي|verb|CLICK
+اضغطو|verb|CLICK
+كليكي|verb|CLICK
+كليكيلي|verb|CLICK
+كليكيو|verb|CLICK
+وكليكي|verb|CLICK
+كليك|verb|CLICK
+كليكو|verb|CLICK
+كتب|verb|TYPE
+اكتب|verb|TYPE
+اكتبي|verb|TYPE
+اكتبو|verb|TYPE
+واكتب|verb|TYPE
+واكتبو|verb|TYPE
+طابي|verb|TYPE
+طابيلي|verb|TYPE
+طابيو|verb|TYPE
+وطابي|verb|TYPE
+تايب|verb|TYPE
+تايبلي|verb|TYPE
+تايبو|verb|TYPE
+قرا|verb|READ
+اقرا|verb|READ
+اقراي|verb|READ
+اقراو|verb|READ
+واقرا|verb|READ
+ليغ|verb|READ
+ليغلي|verb|READ
+ليغو|verb|READ
+ريد|verb|READ
+ريدلي|verb|READ
+ريدو|verb|READ
+سكرول|verb|SCROLL
+سكرولي|verb|SCROLL
+سكرولو|verb|SCROLL
+وسكرول|verb|SCROLL
+سكروول|verb|SCROLL
+حفض|verb|SAVE
+حفظ|verb|SAVE
+احفظ|verb|SAVE
+احفظي|verb|SAVE
+احفظو|verb|SAVE
+واحفظ|verb|SAVE
+سجل|verb|SAVE
+سجلي|verb|SAVE
+سجلو|verb|SAVE
+وسجل|verb|SAVE
+خبي|verb|SAVE
+خبيي|verb|SAVE
+خبيو|verb|SAVE
+وخبي|verb|SAVE
+سوفغاردي|verb|SAVE
+سوفغارديلي|verb|SAVE
+سوفغارديو|verb|SAVE
+سيف|verb|SAVE
+سيفلي|verb|SAVE
+سيفو|verb|SAVE
+سير|verb|GO
+سيري|verb|GO
+سيرو|verb|GO
+وسير|verb|GO
+ديني|verb|GO
+دينيا|verb|GO
+دينو|verb|GO
+وديني|verb|GO
+وصلني|verb|GO
+وصلنيا|verb|GO
+وصلو|verb|GO
+ووصلني|verb|GO
+اذهب|verb|GO
+اذهبي|verb|GO
+اذهبو|verb|GO
+روح|verb|GO
+روحي|verb|GO
+روحو|verb|GO
+وروح|verb|GO
+ضو|obj|FLASH
+فلاش|obj|FLASH
+مصباح|obj|FLASH
+طورش|obj|FLASH
+لامبا|obj|FLASH
+لامبه|obj|FLASH
+بيله|obj|FLASH
+بيل|obj|FLASH
+كشاف|obj|FLASH
+ضوايه|obj|FLASH
+ويفي|obj|WIFI
+واي فاي|obj|WIFI
+وايفاي|obj|WIFI
+وي في|obj|WIFI
+لانترنيت ديال الدار|obj|WIFI
+ريزو|obj|WIFI
+شبكه|obj|WIFI
+بلوتوث|obj|BT
+بلوتوت|obj|BT
+بلوطوت|obj|BT
+بلوتوف|obj|BT
+بلوتو|obj|BT
+بيتي|obj|BT
+داطا|obj|DATA
+داتا|obj|DATA
+انترنت|obj|DATA
+انترنيت|obj|DATA
+نت|obj|DATA
+كونيكسيون|obj|DATA
+كونكسيون|obj|DATA
+ريزو د الهاتف|obj|DATA
+فورفي|obj|DATA
+صوت|obj|VOLUME
+فوليم|obj|VOLUME
+فوليوم|obj|VOLUME
+حس|obj|VOLUME
+موسيقي الصوت|obj|VOLUME
+صامت|obj|MUTE
+ميوت|obj|MUTE
+سيلونسيو|obj|MUTE
+سيلونس|obj|MUTE
+سايلنت|obj|MUTE
+بلا صوت|obj|MUTE
+بلا حس|obj|MUTE
+سكوت|obj|MUTE
+كاتم|obj|MUTE
+اهتزاز|obj|VIBRATE
+فيبراسيون|obj|VIBRATE
+فيبرور|obj|VIBRATE
+ترعاد|obj|VIBRATE
+سطوع|obj|BRIGHT
+ضو ديال الشاشه|obj|BRIGHT
+ضو الشاشه|obj|BRIGHT
+اضاءه|obj|BRIGHT
+ضوايه الشاشه|obj|BRIGHT
+ليمينوزيتي|obj|BRIGHT
+برايتنس|obj|BRIGHT
+منبه|obj|ALARM
+فيقني|verb|ALARM
+نوضني|obj|ALARM
+الارم|obj|ALARM
+منبه الصباح|obj|ALARM
+مؤقت|obj|TIMER
+تايمر|obj|TIMER
+كرونو|obj|TIMER
+كرونوميتر|obj|TIMER
+مينوتري|obj|TIMER
+رساله|obj|SMS
+ميساج|obj|SMS
+مسج|obj|SMS
+اس ام اس|obj|SMS
+تيكستو|obj|SMS
+رسائل|obj|SMS
+ميساجات|obj|SMS
+وقت|obj|TIME
+شحال فالساعه|obj|TIME
+شحال الساعه|obj|TIME
+كم الساعه|obj|TIME
+ساعه دابا|obj|TIME
+وقت دابا|obj|TIME
+تاريخ|obj|DATE
+نهار|obj|DATE
+شنو نهار|obj|DATE
+اشمن نهار|obj|DATE
+شحال فالشهر|obj|DATE
+دات|obj|DATE
+لا دات|obj|DATE
+تاريخ اليوم|obj|DATE
+بطاريه|obj|BATTERY
+باطري|obj|BATTERY
+شارج|obj|BATTERY
+شارجور|obj|BATTERY
+نسبه الشحن|obj|BATTERY
+شحال فالشارج|obj|BATTERY
+شحال فالبطاريه|obj|BATTERY
+رئيسيه|obj|HOME
+صفحه رئيسيه|obj|HOME
+هوم|obj|HOME
+اكويي|obj|HOME
+لاكويي|obj|HOME
+رجوع|obj|BACK
+ورا|obj|BACK
+باك|obj|BACK
+ارجع|obj|BACK
+قفل الشاشه|obj|LOCK
+طفي الشاشه|obj|LOCK
+فيرويي|obj|LOCK
+فيروياج|obj|LOCK
+لوك|obj|LOCK
+سدان التليفون|obj|LOCK
+بلوكاج|obj|LOCK
+تطبيقات اخيره|obj|RECENTS
+اخر تطبيقات|obj|RECENTS
+ريسنت|obj|RECENTS
+غيسون|obj|RECENTS
+تطبيقات مفتوحه|obj|RECENTS
+صوره الشاشه|obj|SCREENSHOT
+كابتير|obj|SCREENSHOT
+كابتور|obj|SCREENSHOT
+كابتير ديكرون|obj|SCREENSHOT
+سكرين شوت|obj|SCREENSHOT
+لقطه شاشه|obj|SCREENSHOT
+تصويره د الشاشه|obj|SCREENSHOT
+اشعارات|obj|NOTIF
+نوتيفيكاسيون|obj|NOTIF
+نوتيف|obj|NOTIF
+نوتيفيكيشن|obj|NOTIF
+تنبيهات|obj|NOTIF
+اعدادات|obj|SETTINGS
+سيتينغ|obj|SETTINGS
+سيتينغز|obj|SETTINGS
+باراميتر|obj|SETTINGS
+ريكلاج|obj|SETTINGS
+ضبط الهاتف|obj|SETTINGS
+كاميرا|obj|CAMERA
+كميرا|obj|CAMERA
+تصويره|obj|CAMERA
+كاميغا|obj|CAMERA
+اباري فوطو|obj|CAMERA
+سيلفي|obj|CAMERA
+كاميرا اماميه|obj|CAMERA
+كاميرا خلفيه|obj|CAMERA
+يوتوب|obj|YOUTUBE
+يوتيوب|obj|YOUTUBE
+وتوب|obj|YOUTUBE
+يو توب|obj|YOUTUBE
+موسيقي|obj|MUSIC
+اغنيه|obj|MUSIC
+ميزيكا|obj|MUSIC
+مزيكا|obj|MUSIC
+اغاني|obj|MUSIC
+شاشه|obj|SCREEN
+صفحه|obj|SCREEN
+ايكرون|obj|SCREEN
+موقع|obj|LOCATION
+ادريس|obj|LOCATION
+بلاصه|obj|LOCATION
+لوكاليزاسيون|obj|LOCATION
+جي بي اس|obj|GPS
+مكان|obj|LOCATION
+عنوان|obj|LOCATION
+بوزيسيون|obj|LOCATION
+روتين|obj|ROUTINE
+عاده|obj|ROUTINE
+برنامج|obj|ROUTINE
+بروغرام|obj|ROUTINE
+زيرو|num|0
+صفر|num|0
+والو|num|0
+واحد|num|1
+وحده|num|1
+واحده|num|1
+جوج|num|2
+زوج|num|2
+اثنين|num|2
+تلاته|num|3
+ثلاثه|num|3
+تلته|num|3
+ربعه|num|4
+اربعه|num|4
+خمسه|num|5
+خمست|num|5
+سته|num|6
+ست|num|6
+سبعه|num|7
+سبعت|num|7
+تمنيه|num|8
+ثمانيه|num|8
+تمنت|num|8
+تسعود|num|9
+تسعه|num|9
+تسع|num|9
+عشره|num|10
+عشر|num|10
+حداش|num|11
+احداش|num|11
+حداشر|num|11
+طناش|num|12
+ثناش|num|12
+اتناش|num|12
+تلطاش|num|13
+ثلطاش|num|13
+ربعطاش|num|14
+اربعطاش|num|14
+ربعطاشر|num|14
+خمسطاش|num|15
+خمسطاشر|num|15
+سطاش|num|16
+ستطاش|num|16
+سطاشر|num|16
+سبعطاش|num|17
+سبعطاشر|num|17
+تمنطاش|num|18
+ثمنطاش|num|18
+تمنطاشر|num|18
+تسعطاش|num|19
+تسعطاشر|num|19
+عشرين|num|20
+واحد وعشرين|num|21
+جوج وعشرين|num|22
+زوج وعشرين|num|22
+تلاته وعشرين|num|23
+ربعه وعشرين|num|24
+خمسه وعشرين|num|25
+سته وعشرين|num|26
+سبعه وعشرين|num|27
+تمنيه وعشرين|num|28
+تسعود وعشرين|num|29
+تلاتين|num|30
+ثلاثين|num|30
+واحد وتلاتين|num|31
+جوج وتلاتين|num|32
+تلاته وتلاتين|num|33
+ربعه وتلاتين|num|34
+خمسه وتلاتين|num|35
+سته وتلاتين|num|36
+سبعه وتلاتين|num|37
+تمنيه وتلاتين|num|38
+تسعود وتلاتين|num|39
+ربعين|num|40
+اربعين|num|40
+واحد وربعين|num|41
+جوج وربعين|num|42
+تلاته وربعين|num|43
+ربعه وربعين|num|44
+خمسه وربعين|num|45
+سته وربعين|num|46
+سبعه وربعين|num|47
+تمنيه وربعين|num|48
+تسعود وربعين|num|49
+خمسين|num|50
+واحد وخمسين|num|51
+جوج وخمسين|num|52
+تلاته وخمسين|num|53
+ربعه وخمسين|num|54
+خمسه وخمسين|num|55
+سته وخمسين|num|56
+سبعه وخمسين|num|57
+تمنيه وخمسين|num|58
+تسعود وخمسين|num|59
+ستين|num|60
+واحد وستين|num|61
+جوج وستين|num|62
+تلاته وستين|num|63
+ربعه وستين|num|64
+خمسه وستين|num|65
+سته وستين|num|66
+سبعه وستين|num|67
+تمنيه وستين|num|68
+تسعود وستين|num|69
+سبعين|num|70
+واحد وسبعين|num|71
+جوج وسبعين|num|72
+تلاته وسبعين|num|73
+ربعه وسبعين|num|74
+خمسه وسبعين|num|75
+سته وسبعين|num|76
+سبعه وسبعين|num|77
+تمنيه وسبعين|num|78
+تسعود وسبعين|num|79
+تمانين|num|80
+ثمانين|num|80
+واحد وتمانين|num|81
+جوج وتمانين|num|82
+تلاته وتمانين|num|83
+ربعه وتمانين|num|84
+خمسه وتمانين|num|85
+سته وتمانين|num|86
+سبعه وتمانين|num|87
+تمنيه وتمانين|num|88
+تسعود وتمانين|num|89
+تسعين|num|90
+واحد وتسعين|num|91
+جوج وتسعين|num|92
+تلاته وتسعين|num|93
+ربعه وتسعين|num|94
+خمسه وتسعين|num|95
+سته وتسعين|num|96
+سبعه وتسعين|num|97
+تمنيه وتسعين|num|98
+تسعود وتسعين|num|99
+ميه|num|100
+مائه|num|100
+الف|num|1000
+دقيقه|unit|MIN
+دقايق|unit|MIN
+دقيقتين|unit|MIN
+دقايقي|unit|MIN
+مينوت|unit|MIN
+سوايع|unit|HOUR
+ساعتين|unit|HOUR
+سوعات|unit|HOUR
+ثانيه|unit|SEC
+تانيه|unit|SEC
+ثواني|unit|SEC
+تواني|unit|SEC
+ثانيتين|unit|SEC
+سوكوند|unit|SEC
+سكند|unit|SEC
+عشيه|pm|PM
+ليل|pm|PM
+مغرب|pm|PM
+بعد الزوال|pm|PM
+زوال|pm|PM
+عصر|pm|PM
+مسا|pm|PM
+بليل|pm|PM
+فليل|pm|PM
+فعشيه|pm|PM
+صباح|am|AM
+فجر|am|AM
+فصباح|am|AM
+بصباح|am|AM
+فجريه|am|AM
+بكري|am|AM
+نص|frac|30
+نصف|frac|30
+دومي|frac|30
+ربع|frac|15
+كار|frac|15
+تلت|frac|20
+ثلث|frac|20
+الا|minus|MINUS
+ناقص|minus|MINUS
+موان|minus|MINUS
+موانز|minus|MINUS
+قله|minus|MINUS
+ايه|yes|YES
+نعم|yes|YES
+واخا|yes|YES
+صافي|yes|YES
+بصح|yes|YES
+طبعا|yes|YES
+اكيد|yes|YES
+وي|yes|YES
+اوكي|yes|YES
+اوك|yes|YES
+تمام|yes|YES
+مزيان|yes|YES
+دكور|yes|YES
+داكور|yes|YES
+اه|yes|YES
+ايوا|yes|YES
+لا لا|no|NO
+لالا|no|NO
+ماشي|no|NO
+ميبغيتش|no|NO
+مابغيتش|no|NO
+وا لا|no|NO
+بلاش|no|NO
+نون|no|NO
+نو|no|NO
+ابدا|no|NO
+مكاينش|no|NO
+صافي بلاش|no|NO
+واتساب|app|WhatsApp
+وتساب|app|WhatsApp
+واتس|app|WhatsApp
+وتس|app|WhatsApp
+واتزاب|app|WhatsApp
+فيسبوك|app|Facebook
+فايسبوك|app|Facebook
+فيس|app|Facebook
+فاسبوك|app|Facebook
+انستغرام|app|Instagram
+انستاغرام|app|Instagram
+انسطاغرام|app|Instagram
+انستا|app|Instagram
+انسطا|app|Instagram
+انستقرام|app|Instagram
+تيك توك|app|TikTok
+تيكتوك|app|TikTok
+طيك طوك|app|TikTok
+ماسنجر|app|Messenger
+ميسنجر|app|Messenger
+ماسانجر|app|Messenger
+ميسانجر|app|Messenger
+سناب|app|Snapchat
+سناب شات|app|Snapchat
+سنابشات|app|Snapchat
+تيليجرام|app|Telegram
+تيليغرام|app|Telegram
+تليغرام|app|Telegram
+تليجرام|app|Telegram
+كروم|app|Chrome
+كغوم|app|Chrome
+جوجل كروم|app|Chrome
+ماب|app|Maps
+مابس|app|Maps
+خرائط|app|Maps
+جوجل ماب|app|Maps
+غوغل ماب|app|Maps
+كاليري|app|Gallery
+غاليري|app|Gallery
+صور|app|Gallery
+تصاور|app|Gallery
+سبوتيفاي|app|Spotify
+سبوطيفاي|app|Spotify
+نتفليكس|app|Netflix
+نيتفليكس|app|Netflix
+نيتفلكس|app|Netflix
+تويتر|app|Twitter
+اكس|app|Twitter
+جيميل|app|Gmail
+جيمايل|app|Gmail
+ايميل|app|Gmail
+مايل|app|Gmail
+كلندر|app|Calendar
+كالوندري|app|Calendar
+كالوندريي|app|Calendar
+تقويم|app|Calendar
+اله حاسبه|app|Calculator
+كالكيلاتريس|app|Calculator
+كالكول|app|Calculator
+كالكيلاتور|app|Calculator
+ملفات|app|Files
+فيشيي|app|Files
+دوسي|app|Files
+فايلز|app|Files
+متجر|app|PlayStore
+بلاي ستور|app|PlayStore
+بلايستور|app|PlayStore
+بلاي سطور|app|PlayStore
+هاتف|app|Phone
+تليفون|app|Phone
+تلفون|app|Phone
+مكالمات|app|Phone
+جهات الاتصال|app|Contacts
+كونتاكت|app|Contacts
+لي كونتاكت|app|Contacts
+نوامر|app|Contacts
+ارقام|app|Contacts
+مسجات|app|Messages
+ملاحظات|app|Notes
+نوط|app|Notes
+نوتس|app|Notes
+نوطات|app|Notes
+مسح|verb|DELETE
+حيد|verb|DELETE
+ازل|verb|DELETE
+امسح|verb|DELETE
+سوپريمي|verb|DELETE
+سبريمي|verb|DELETE
+امسحي|verb|DELETE
+امسحو|verb|DELETE
+حيدي|verb|DELETE
+حيدو|verb|DELETE
+خلص|verb|PAY
+ادفع|verb|PAY
+بايي|verb|PAY
+باييي|verb|PAY
+خلصي|verb|PAY
+خلصو|verb|PAY
+ادفعي|verb|PAY
+ادفعو|verb|PAY
+شري|verb|BUY
+اشتري|verb|BUY
+اشتاري|verb|BUY
+اشري|verb|BUY
+اشتر|verb|BUY
+اشتروا|verb|BUY
+جاوب|verb|REPLY
+جاوبي|verb|REPLY
+جاوبو|verb|REPLY
+جاوبني|verb|REPLY
+جاوبيني|verb|REPLY
+جاوبوني|verb|REPLY
+رد|verb|REPLY
+ردي|verb|REPLY
+ردو|verb|REPLY
+ردني|verb|REPLY
+رديني|verb|REPLY
+ردوني|verb|REPLY
+اقبل|verb|ACCEPT
+اقبلي|verb|ACCEPT
+اقبلو|verb|ACCEPT
+جاوب علي المكالمه|verb|ACCEPT
+رفض|verb|REJECT
+ارفض|verb|REJECT
+ارفضي|verb|REJECT
+ارفضو|verb|REJECT
+ردها|verb|REJECT
+ريفوزي|verb|REJECT
+ريفوزيلي|verb|REJECT
+ريفوزيو|verb|REJECT
+نسخ|verb|COPY
+انسخ|verb|COPY
+انسخي|verb|COPY
+انسخو|verb|COPY
+كوبي|verb|COPY
+كوبيلي|verb|COPY
+كوبيو|verb|COPY
+لصق|verb|PASTE
+الصق|verb|PASTE
+الصقي|verb|PASTE
+الصقو|verb|PASTE
+قف|verb|STOP
+قفي|verb|STOP
+قفو|verb|STOP
+كفي|verb|STOP
+بركا|verb|STOP
+صافي حبس|verb|STOP
+كمل|verb|CONTINUE
+كملي|verb|CONTINUE
+كملو|verb|CONTINUE
+واصل|verb|CONTINUE
+واصلي|verb|CONTINUE
+واصلو|verb|CONTINUE
+كونتينيو|verb|CONTINUE
+كونتينيوي|verb|CONTINUE
+كونتينيوا|verb|CONTINUE
+سحب|verb|SWIPE
+اسحب|verb|SWIPE
+اسحبي|verb|SWIPE
+اسحبو|verb|SWIPE
+جر|verb|SWIPE
+جري|verb|SWIPE
+جرو|verb|SWIPE
+بدل|verb|CHANGE
+بدلي|verb|CHANGE
+بدلو|verb|CHANGE
+شانجي|verb|CHANGE
+شانجيلي|verb|CHANGE
+شانجيو|verb|CHANGE
+شارك|verb|SHARE
+شاركي|verb|SHARE
+شاركو|verb|SHARE
+بارتاجي|verb|SHARE
+بارتاجيلي|verb|SHARE
+بارتاجيو|verb|SHARE
+تبع|verb|FOLLOW
+اتبع|verb|FOLLOW
+اتبعي|verb|FOLLOW
+اتبعو|verb|FOLLOW
+فولو|verb|FOLLOW
+فولوي|verb|FOLLOW
+فولوا|verb|FOLLOW
+فوق|dir|UP
+لفوق|dir|UP
+للاعلي|dir|UP
+اعلي|dir|UP
+تحت|dir|DOWN
+لتحت|dir|DOWN
+للاسفل|dir|DOWN
+اسفل|dir|DOWN
+يسار|dir|LEFT
+ليسر|dir|LEFT
+اليسار|dir|LEFT
+غوش|dir|LEFT
+يمين|dir|RIGHT
+ليمن|dir|RIGHT
+اليمين|dir|RIGHT
+دروا|dir|RIGHT
+بدايه|dir|FIRST
+لول|dir|FIRST
+الاول|dir|FIRST
+نهايه|dir|LAST
+لاخر|dir|LAST
+الاخير|dir|LAST
+وضع الطياره|obj|AIRPLANE
+وضع الطيران|obj|AIRPLANE
+طياره|obj|AIRPLANE
+مود افيون|obj|AIRPLANE
+هوطسبوت|obj|HOTSPOT
+هوت سبوت|obj|HOTSPOT
+مشاركه النت|obj|HOTSPOT
+بارتاج|obj|HOTSPOT
+نقطه الاتصال|obj|HOTSPOT
+لا تزعج|obj|DND
+ماتجيبش ليا|obj|DND
+نو ديستورب|obj|DND
+عدم الازعاج|obj|DND
+ريلز|obj|REELS
+ريل|obj|REELS
+شورتس|obj|SHORTS
+شورت|obj|SHORTS
+جهه اتصال|obj|CONTACT
+رقم|obj|CONTACT
+نمره|obj|CONTACT
+نغمه|obj|RINGTONE
+رينغتون|obj|RINGTONE
+صونيري|obj|RINGTONE
+سونيري|obj|RINGTONE
+مكبر الصوت|obj|SPEAKER
+اوط بارلور|obj|SPEAKER
+سبيكر|obj|SPEAKER
+كلافيي|obj|KEYBOARD
+لوحه المفاتيح|obj|KEYBOARD
+كيبورد|obj|KEYBOARD
+كلمه السر|obj|PASSWORD
+ميسدباس|obj|PASSWORD
+مود باس|obj|PASSWORD
+مربع البحث|obj|SEARCHBOX
+خانه البحث|obj|SEARCHBOX
+حافظه|obj|CLIPBOARD
+محفوظ|obj|CLIPBOARD
+كليب بورد|obj|CLIPBOARD
+اتجاهات|obj|DIRECTIONS
+طريق|obj|DIRECTIONS
+روت|obj|DIRECTIONS
+ايتينيراير|obj|DIRECTIONS
+صوره|obj|PHOTO
+فوطو|obj|PHOTO
+فيديو|obj|VIDEO
+فيديوهات|obj|VIDEO
+كليب|obj|VIDEO
+عفاك|skip|SKIP
+عافاك|skip|SKIP
+من فضلك|skip|SKIP
+لله يخليك|skip|SKIP
+الله يخليك|skip|SKIP
+ليا|skip|SKIP
+معايا|skip|SKIP
+لي|skip|SKIP
+ديال|skip|SKIP
+دابا|skip|SKIP
+دبا|skip|SKIP
+هاد|skip|SKIP
+هادي|skip|SKIP
+هاذ|skip|SKIP
+شويه|skip|SKIP
+بسرعه|skip|SKIP
+ديك|skip|SKIP
+داك|skip|SKIP
+بغيت|skip|SKIP
+نبغي|skip|SKIP
+بغينا|skip|SKIP
+كاب كات|app|CapCut
+كابكات|app|CapCut
+ديسكورد|app|Discord
+ديسكور|app|Discord
+كيك|app|Kick
+تويتش|app|Twitch
+بنترست|app|Pinterest
+بينتيريست|app|Pinterest
+لينكدان|app|LinkedIn
+لينكدين|app|LinkedIn
+زوم|app|Zoom
+جوجل ميت|app|GoogleMeet
+غوغل ميت|app|GoogleMeet
+جوجل درايف|app|GoogleDrive
+درايف|app|GoogleDrive
+جوجل فوتوز|app|GooglePhotos
+فوتوز|app|GooglePhotos
+ياسر|app|Yassir
+ياسير|app|Yassir
+اندرايف|app|inDrive
+ان درايف|app|inDrive
+غلوفو|app|Glovo
+كلوفو|app|Glovo
+جوميا|app|Jumia
+افيتو|app|Avito
+هسبريس|app|Hespress
+هيسبريس|app|Hespress
+اتصالات المغرب|app|IAM
+ماروك تيليكوم|app|IAM
+اتصالات|app|IAM
+اورنج|app|Orange
+اورونج|app|Orange
+انوي|app|Inwi
+سي اي اتش|app|CIH
+سي اش|app|CIH
+التجاري وفابنك|app|Attijariwafa
+التجاري|app|Attijariwafa
+البنك الشعبي|app|BanquePopulaire
+الشعبي|app|BanquePopulaire
+الوفا كاش|app|Wafacash
+وفاكاش|app|Wafacash
+تلغرام|app|Telegram
+سكايب|app|Skype
+فايبر|app|Viber
+شازام|app|Shazam
+اوبر|app|Uber
+ريديت|app|Reddit
+دوولينغو|app|Duolingo
+دولينغو|app|Duolingo
+شات جي بي تي|app|ChatGPT
+تشات جي بي تي|app|ChatGPT
+جيميني|app|Gemini
+ستيفاي|app|Spotify
+ديزر|app|Deezer
+ساوندكلاود|app|SoundCloud
+ساوند كلاود|app|SoundCloud
+انغامي|app|Anghami
+جوج الاف|num|2000
+تلاته الاف|num|3000
+ربعه الاف|num|4000
+خمسه الاف|num|5000
+سته الاف|num|6000
+سبعه الاف|num|7000
+تمنيه الاف|num|8000
+تسعود الاف|num|9000
+عشره الاف|num|10000
+اوتو|obj|AUTO
+اوتوماتيك|obj|AUTO
+اوتوماتيكيا|obj|AUTO
+تلقائي|obj|AUTO
+تلقائيا|obj|AUTO
+اوطو|obj|AUTO
+للفوق|dir|UP
+اكتب ليا|verb|TYPE
+كتبلي|verb|TYPE

@@ -80,6 +80,7 @@ object Norm {
         val m = maxOf(a.length, b.length)
         if (m < 4) return false
         if (a.isEmpty() || b.isEmpty()) return false
+        if (minOf(a.length, b.length) < 4) return false
         val d = dist(a, b)
         return when {
             m <= 5 -> d <= 1 && a[0] == b[0]

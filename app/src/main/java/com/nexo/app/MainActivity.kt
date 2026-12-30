@@ -120,6 +120,21 @@ private fun a11yOn(ctx: Context): Boolean {
     return s.contains(ctx.packageName)
 }
 
+private fun policyOn(ctx: Context): Boolean =
+    ctx.getSystemService(android.app.NotificationManager::class.java).isNotificationPolicyAccessGranted
+
+/** Xiaomi / HyperOS page where "Display pop-up windows while running in the background" lives. */
+private fun openXiaomiPopup(ctx: Context) {
+    try {
+        val i = Intent("miui.intent.action.APP_PERM_EDITOR")
+            .setClassName("com.miui.securitycenter", "com.miui.permcenter.permissions.PermissionsEditorActivity")
+            .putExtra("extra_pkgname", ctx.packageName)
+        ctx.startActivity(i)
+    } catch (e: Exception) {
+        openSettings(ctx, Settings.ACTION_APPLICATION_DETAILS_SETTINGS, true)
+    }
+}
+
 private fun runtimePerms(): Array<String> {
     val l = arrayListOf(
         Manifest.permission.RECORD_AUDIO,
@@ -161,12 +176,13 @@ private fun NexoApp() {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when (tab) {
                 0 -> HomeTab(tick)
-                1 -> DictTab()
+                1 -> SettingsTab(tick)
+                2 -> DictTab()
                 else -> HelpTab()
             }
         }
         NavigationBar(containerColor = Card) {
-            val names = listOf("الرئيسية" to "🤖", "القاموس" to "📖", "مساعدة" to "❓")
+            val names = listOf("الرئيسية" to "🤖", "الإعدادات" to "⚙️", "القاموس" to "📖", "مساعدة" to "❓")
             names.forEachIndexed { i, (label, emoji) ->
                 NavigationBarItem(
                     selected = tab == i,
@@ -216,6 +232,7 @@ private fun HomeTab(tick: Int) {
     val writeOk = remember(tick, local) { Settings.System.canWrite(ctx) }
     val overlayOk = remember(tick, local) { Settings.canDrawOverlays(ctx) }
     val a11yOk = remember(tick, local) { a11yOn(ctx) }
+    val policyOk = remember(tick, local) { policyOn(ctx) }
 
     // keep the service running if the user turned it on earlier
     LaunchedEffect(micOk) {
@@ -357,8 +374,14 @@ private fun HomeTab(tick: Int) {
             SetupRow("الظهور فوق التطبيقات (باش يحل التطبيقات من الخلفية)", overlayOk, "عطي") {
                 openSettings(ctx, Settings.ACTION_MANAGE_OVERLAY_PERMISSION, true)
             }
-            SetupRow("إمكانية الوصول (ضغطتين الصوت، رجوع، قفل...)", a11yOk, "فعل") {
+            SetupRow("إمكانية الوصول (الضغط على الشاشة، ريلز أوتو، رجوع، قفل...)", a11yOk, "فعل") {
                 openSettings(ctx, Settings.ACTION_ACCESSIBILITY_SETTINGS, false)
+            }
+            SetupRow("عدم الإزعاج (باش يخدم الصامت الكامل)", policyOk, "عطي") {
+                openSettings(ctx, Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS, false)
+            }
+            TextButton(onClick = { openXiaomiPopup(ctx) }) {
+                Text("Xiaomi: سمح بالنوافذ المنبثقة فالخلفية (باش تبان التطبيقات)", fontSize = 12.sp)
             }
             if (!a11yOk) {
                 Text(
@@ -416,6 +439,8 @@ private fun describe(w: Word): String = when (w.k) {
     K.AM -> "صباح"
     K.FRAC -> "جزء ← " + w.t
     K.MINUS -> "إلا (ناقص)"
+    K.DIR -> "اتجاه ← " + (Tokens.dirs.firstOrNull { it.first == w.t }?.second ?: w.t)
+    K.SKIP -> "كلمة كنتجاهلها"
     else -> w.k + " ← " + w.t
 }
 
@@ -427,6 +452,7 @@ private fun DictTab() {
     var query by remember { mutableStateOf("") }
     var showAdd by remember { mutableStateOf(false) }
     var confirmReset by remember { mutableStateOf(false) }
+    var showImport by remember { mutableStateOf(false) }
 
     val shown = remember(words, query) {
         if (query.isBlank()) words else {
@@ -447,6 +473,7 @@ private fun DictTab() {
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(vertical = 8.dp)) {
             Button(onClick = { showAdd = true }) { Text("➕ زيد كلمة") }
+            OutlinedButton(onClick = { showImport = true }) { Text("📥 استيراد") }
             OutlinedButton(onClick = { confirmReset = true }) { Text("رجّع الافتراضي") }
         }
         LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -478,6 +505,35 @@ private fun DictTab() {
             onDismiss = { showAdd = false },
         )
     }
+    if (showImport) {
+        var pasted by remember { mutableStateOf("") }
+        AlertDialog(
+            onDismissRequest = { showImport = false },
+            title = { Text("استيراد كلمات") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("لصق أسطر بهاد الشكل (كل سطر كلمة):\nكلمة|النوع|الرمز\nمثال: قادلي|verb|DO", color = Dim, fontSize = 12.sp)
+                    OutlinedTextField(
+                        value = pasted,
+                        onValueChange = { pasted = it },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 140.dp, max = 260.dp),
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = pasted.isNotBlank(),
+                    onClick = {
+                        val (added, skipped) = store.importText(pasted)
+                        words = store.load()
+                        Toast.makeText(ctx, "تزادو $added كلمة، وتجاهلت $skipped سطر", Toast.LENGTH_LONG).show()
+                        showImport = false
+                    },
+                ) { Text("استورد") }
+            },
+            dismissButton = { TextButton(onClick = { showImport = false }) { Text("إلغاء") } },
+        )
+    }
     if (confirmReset) {
         AlertDialog(
             onDismissRequest = { confirmReset = false },
@@ -495,9 +551,9 @@ private fun DictTab() {
 }
 
 @Composable
-private fun AddWordDialog(onAdd: (Word) -> Unit, onDismiss: () -> Unit) {
+private fun AddWordDialog(onAdd: (Word) -> Unit, onDismiss: () -> Unit, initial: String = "") {
     val ctx = LocalContext.current
-    var text by remember { mutableStateOf("") }
+    var text by remember { mutableStateOf(initial) }
     var kind by remember { mutableStateOf(K.VERB) }
     var token by remember { mutableStateOf("") }
     var apps by remember { mutableStateOf<List<AppInfo>>(emptyList()) }
@@ -563,17 +619,159 @@ private fun AddWordDialog(onAdd: (Word) -> Unit, onDismiss: () -> Unit) {
     )
 }
 
+// ---------------------------------------------------------------- Settings
+
+@Composable
+private fun Chip(label: String, selected: Boolean, onClick: () -> Unit) {
+    Box(
+        Modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(if (selected) Accent else Color(0xFF2A2447))
+            .clickable { onClick() }
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+    ) { Text(label, color = Color.White, fontSize = 13.sp) }
+}
+
+@Composable
+private fun Section(title: String, content: @Composable () -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Card).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(title, color = Color.White, fontWeight = FontWeight.Bold)
+        content()
+    }
+}
+
+@Composable
+private fun SettingsTab(tick: Int) {
+    val ctx = LocalContext.current
+    val prefs = remember { Prefs(ctx) }
+    val store = remember { DictStore(ctx) }
+    var bubbleOn by remember { mutableStateOf(prefs.bubbleOn) }
+    var talk by remember { mutableIntStateOf(prefs.talkLevel) }
+    var sens by remember { mutableIntStateOf(prefs.wakeSens) }
+    var reelsMax by remember { mutableIntStateOf(prefs.reelsMax) }
+    var unknown by remember(tick) { mutableStateOf(UnknownLog.list(ctx)) }
+    var teach by remember { mutableStateOf<String?>(null) }
+
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Text("الإعدادات", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+
+        Section("الأيقونة العائمة") {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("وريها فوق كل التطبيقات", color = Color.White, modifier = Modifier.weight(1f))
+                Switch(checked = bubbleOn, onCheckedChange = { on ->
+                    if (on && !Settings.canDrawOverlays(ctx)) {
+                        Toast.makeText(ctx, "عطي إذن «الظهور فوق التطبيقات» أولا", Toast.LENGTH_LONG).show()
+                        openSettings(ctx, Settings.ACTION_MANAGE_OVERLAY_PERMISSION, true)
+                        return@Switch
+                    }
+                    if (!has(ctx, Manifest.permission.RECORD_AUDIO)) {
+                        Toast.makeText(ctx, "عطي إذن الميكروفون من الرئيسية أولا", Toast.LENGTH_LONG).show()
+                        return@Switch
+                    }
+                    bubbleOn = on
+                    prefs.bubbleOn = on
+                    if (on) prefs.serviceOn = true
+                    try {
+                        startNexo(ctx, if (on) NexoService.ACTION_BUBBLE_ON else NexoService.ACTION_BUBBLE_OFF)
+                    } catch (e: Exception) {
+                    }
+                })
+            }
+            Text("ضغطة = كيسمعك. ضغطة طويلة = وقف كلشي. جرها لأي بلاصة.", color = Dim, fontSize = 12.sp)
+        }
+
+        Section("واش NEXO يهضر؟") {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Chip("صامت (غير للأسئلة)", talk == 0) {
+                    talk = 0
+                    prefs.talkLevel = 0
+                }
+                Chip("يهضر ديما", talk == 1) {
+                    talk = 1
+                    prefs.talkLevel = 1
+                }
+            }
+            Text("فالوضع الصامت كتحس غير باهتزاز خفيف ملي كيتنفذ الأمر.", color = Dim, fontSize = 12.sp)
+        }
+
+        Section("حساسية نداء «نيكسو»") {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for ((i, l) in listOf("صارمة", "عادية", "مرنة").withIndex()) {
+                    Chip(l, sens == i) {
+                        sens = i
+                        prefs.wakeSens = i
+                    }
+                }
+            }
+        }
+
+        Section("ريلز أوتو: أقصى وقت للفيديو") {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (sec in listOf(15, 30, 45, 60)) {
+                    Chip("$sec ث", reelsMax == sec) {
+                        reelsMax = sec
+                        prefs.reelsMax = sec
+                    }
+                }
+            }
+        }
+
+        Section("جمل ما فهمتهاش (${unknown.size})") {
+            if (unknown.isEmpty()) {
+                Text("ما كاين والو. كل شي تفهم 👌", color = Dim, fontSize = 13.sp)
+            } else {
+                for (u in unknown) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(u, color = Color.White, modifier = Modifier.weight(1f), fontSize = 14.sp)
+                        TextButton(onClick = { teach = u }) { Text("علّمني") }
+                    }
+                }
+                TextButton(onClick = {
+                    UnknownLog.clear(ctx)
+                    unknown = emptyList()
+                }) { Text("مسح اللائحة", color = Color(0xFFFF8A80)) }
+            }
+        }
+    }
+
+    val t = teach
+    if (t != null) {
+        AddWordDialog(
+            initial = t,
+            onAdd = { nw ->
+                store.save(store.load() + nw)
+                UnknownLog.remove(ctx, t)
+                unknown = UnknownLog.list(ctx)
+                teach = null
+                Toast.makeText(ctx, "تعلمت: ${nw.w}", Toast.LENGTH_SHORT).show()
+            },
+            onDismiss = { teach = null },
+        )
+    }
+}
+
 // ---------------------------------------------------------------- Help
 
 @Composable
 private fun HelpTab() {
     val tips = listOf(
-        "كيفاش نهضر مع NEXO" to "ضغطتين بسرعة على زر رفع الصوت، أو ضغط على الإشعار، أو ضغط على الميكرو فالتطبيق، أو قول «نيكسو» (إلى فعلتي النداء).",
-        "أمثلة" to "• حل واتساب\n• شعل الفلاش / طفي الفلاش\n• طلع الصوت / هبط الصوت / الصوت خمسين\n• السطوع خمسين\n• فيقني على سبعة ونص\n• المؤقت عشر دقايق\n• عيط لفلان\n• كتب رسالة لفلان\n• شحال فالساعة؟ / شحال فالبطارية؟\n• رجع / الرئيسية / قفل الشاشة / سكرين شوت\n• قلب على الطقس فمراكش (كيحتاج إنترنت)\n• يوتيوب وصفة طاجين",
+        "كيفاش نهضر مع NEXO" to "ضغط على الأيقونة العائمة (اللوغو)، أو ضغطتين بسرعة على رفع الصوت، أو ضغط على الإشعار، أو الميكرو فالتطبيق، أو قول «نيكسو» (إلى فعلتي النداء). ملي كيسمعك كتحس باهتزاز خفيف وكتدور موجات حول الأيقونة.",
+        "الأيقونة العائمة" to "جرها لأي بلاصة. كتولي 60% شفافة بعد 10 ثواني. ضغطة طويلة عليها = وقف كلشي (ريلز أوتو، الكلام).",
+        "أوامر بلا كلام" to "الأوامر البسيطة (فلاش، صوت، موسيقى، رجوع...) كتتنفذ بلا ما NEXO يهضر، غير اهتزاز خفيف. كيهضر غير فالأسئلة والمعلومات والأخطاء. تقدر تبدل هادشي من الإعدادات.",
+        "أمثلة" to "• حل واتساب (كيبان قدامك)\n• شعل الفلاش / طفي الفلاش\n• طلع الصوت / الصوت خمسين\n• بلاي / بوزي / الجاي / الي قبل\n• صامت / اهتزاز / طفي الصامت / لا تزعج\n• شعل الويفي / طفي البلوتوث / شعل الهوتسبوت\n• فيقني على سبعة ونص\n• المؤقت عشر دقايق\n• عيط لفلان / كتب رسالة لفلان\n• شحال فالساعة؟ / شحال فالبطارية؟\n• رجع / الرئيسية / قفل الشاشة / سكرين شوت\n• قلب على الطقس فمراكش (كيحتاج إنترنت)",
+        "التحكم فالشاشة" to "• ضغط على [اسم الزر]  مثال: ضغط على بحث\n• سكرول لتحت / سكرول لفوق / سحب يمين\n• اكتب [النص]  (فالخانة المفتوحة)\nالأزرار الخطيرة (حذف، دفع، شراء، إرسال...) كيسولك «هل أنت متأكد؟» قبل.",
+        "ريلز أوتو" to "حل إنستغرام (ولا تيك توك، يوتيوب شورتس، فيسبوك ريلز) ومن بعد قول «ريلز اوتو». كيدوز للريل الجاي وحدو ملي يسالي الفيديو (كيكتشف الإعادة)، وبحد أقصى 30 ثانية للفيديو، وكيتخطى الإعلانات. «وقف» أو ضغطة طويلة على الأيقونة باش توقفو. «الجاي» و«الي قبل» كيخدمو بيديك.",
         "أوامر كتحتاج إنترنت" to "البحث، يوتيوب، وواتساب. إلى ما كانش إنترنت كيقول ليك.",
-        "الواي فاي والبلوتوث والداتا" to "أندرويد ما كيخليش التطبيقات تشعلها وتطفيها مباشرة، فـ NEXO كيحل ليك لوحتها وكتضغط على الزر.",
-        "هواتف Xiaomi" to "فإعدادات التطبيق، خليه «بدون قيود» فالبطارية وفعل «Autostart»، وسمح بـ «Display pop-up windows while running in the background».",
-        "القاموس" to "من تبويب القاموس زيد أي كلمة دارجة وعطيها معنى (فعل، شيء، أو اسم تطبيق). مثلا: «قادلي» = دير.",
+        "الواي فاي والبلوتوث والداتا" to "كيحل اللوحة وكيضغط على الزر بوحدو (كيحتاج إمكانية الوصول). إلى ما لقاش الزر كيحل ليك اللوحة وانت تضغط.",
+        "هواتف Xiaomi" to "فإعدادات التطبيق، خليه «بدون قيود» فالبطارية وفعل «Autostart»، وسمح بـ «Display pop-up windows while running in the background». كاين زر لهادشي فالرئيسية.",
+        "بعد كل تحديث" to "إلى ما خدمتش ميزة جديدة (الضغط على الشاشة، ريلز أوتو): ادخل لإمكانية الوصول، طفي NEXO وشعلو مرة وحدة.",
+        "القاموس" to "من تبويب القاموس زيد أي كلمة دارجة وعطيها معنى، أو استورد لائحة. مثلا: «قادلي» = دير. الجمل اللي ما فهمهاش كتلقاها فالإعدادات، وتقدر تعلمها.",
     )
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),

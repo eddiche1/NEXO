@@ -18,6 +18,21 @@ sealed class Cmd {
     object Camera : Cmd()
     object Cancel : Cmd()
 
+    /** Music keys: PLAY_PAUSE, PLAY, PAUSE, NEXT, PREV. */
+    data class Media(val what: String) : Cmd()
+
+    /** Ringer: SILENT, VIBRATE, NORMAL, DND_ON, DND_OFF. */
+    data class Ringer(val mode: String) : Cmd()
+
+    /** Tap a button/text on the screen by its label. */
+    data class Click(val text: String, val danger: Boolean) : Cmd()
+    data class Type(val text: String) : Cmd()
+
+    /** dir = UP/DOWN/LEFT/RIGHT, the direction the CONTENT should move to (DOWN = see what is below). */
+    data class Scroll(val dir: String, val swipe: Boolean) : Cmd()
+    data class Reels(val on: Boolean) : Cmd()
+    object Stop : Cmd()
+
     /** Something is missing: NEXO asks [question] then re-reads (old sentence + answer). */
     data class Missing(val question: String) : Cmd()
     data class Unknown(val heard: String) : Cmd()
@@ -144,10 +159,31 @@ class Interpreter(dict: List<Word>, private val apps: List<AppInfo>) {
         return null
     }
 
+    /** "سبعة وعشرين" -> 27, "مية وخمسة وعشرين" -> 125. */
     private fun combine(v: List<Int>): Int? {
         if (v.isEmpty()) return null
-        if (v.size >= 2 && v[0] < 10 && v[1] in 20..90 && v[1] % 10 == 0) return v[0] + v[1]
-        return v[0]
+        var total = v[0]
+        var i = 1
+        while (i < v.size) {
+            val prev = v[i - 1]
+            val n = v[i]
+            val tensAfterUnit = prev < 10 && n in 20..90 && n % 10 == 0
+            val smallAfterHundred = prev >= 100 && prev % 100 == 0 && n < 100
+            if (tensAfterUnit || smallAfterHundred) total += n else break
+            i++
+        }
+        return total
+    }
+
+    private val actionable = setOf(
+        "FLASH", "WIFI", "BT", "DATA", "VOLUME", "MUTE", "VIBRATE", "BRIGHT", "ALARM", "TIMER", "SMS", "TIME", "DATE",
+        "BATTERY", "HOME", "BACK", "LOCK", "RECENTS", "SCREENSHOT", "NOTIF", "SETTINGS", "CAMERA", "YOUTUBE", "MUSIC",
+        "AIRPLANE", "HOTSPOT", "GPS", "DND",
+    )
+
+    private fun rawWords(text: String, n: Int): List<String>? {
+        val raw = text.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+        return if (raw.size == n) raw else null
     }
 
     private fun toPct(n: Int): Int = if (n <= 15) (n * 100 / 15) else n.coerceAtMost(100)
@@ -161,9 +197,12 @@ class Interpreter(dict: List<Word>, private val apps: List<AppInfo>) {
 
         val verbM = ms.firstOrNull { it.word.k == K.VERB }
         val verb = verbM?.word?.t
-        val objM = ms.firstOrNull { it.word.k == K.OBJ }
+        val objM = ms.firstOrNull { it.word.k == K.OBJ && it.word.t in actionable }
         val obj: String = objM?.word?.t ?: ""
         val off = verb == "OFF" || verb == "CLOSE"
+        val dir = ms.firstOrNull { it.word.k == K.DIR }?.word?.t
+        val reelsWord = ms.any { it.word.k == K.OBJ && (it.word.t == "REELS" || it.word.t == "SHORTS") }
+        val autoWord = ms.any { it.word.k == K.OBJ && it.word.t == "AUTO" }
 
         // numbers (dictionary numbers + spoken digits), in order
         val nums = ArrayList<Pair<Int, Int>>()
@@ -206,16 +245,75 @@ class Interpreter(dict: List<Word>, private val apps: List<AppInfo>) {
         // pure cancel
         if (verb == null && obj.isEmpty() && app == null && ms.any { it.word.k == K.NO }) return Cmd.Cancel
 
+        // stop whatever NEXO is doing (auto reels, music)
+        if ((verb == "STOP" || verb == "OFF") && obj.isEmpty() && app == null && !reelsWord && !autoWord &&
+            leftovers(true).isEmpty()
+        ) return Cmd.Stop
+
+        // auto reels:  "ريلز اوتو"  /  "وقف ريلز"
+        if (reelsWord && (autoWord || off || verb == "STOP")) return Cmd.Reels(!(off || verb == "STOP"))
+        if (reelsWord && autoWord.not() && (verb == "ON" || verb == "DO" || verb == "CONTINUE") && app == null) {
+            return Cmd.Reels(true)
+        }
+
+        // screen control by voice (needs the accessibility service)
+        if (verbM != null && app == null) {
+            val prep = setOf("علي", "ع", "في", "ف", "ب", "ل", "لي", "ليا")
+            val after = toks.drop(verbM.end).dropWhile { it in prep }
+            when (verb) {
+                "CLICK" -> {
+                    val q = after.filterIndexed { i, _ -> ms.none { m -> m.word.k == K.SKIP && m.covers(verbM.end + i) } }
+                    return if (q.isEmpty()) Cmd.Missing("على شنو نضغط؟") else Cmd.Click(q.joinToString(" "), false)
+                }
+                "DELETE", "PAY", "BUY" -> {
+                    val q = after.filterIndexed { i, _ -> ms.none { m -> m.word.k == K.SKIP && m.covers(verbM.end + i) } }
+                    if (q.isEmpty()) return Cmd.Missing(if (verb == "DELETE") "شنو بغيتي نمسح؟" else "على أي زر نضغط؟")
+                    return Cmd.Click(q.joinToString(" "), true)
+                }
+                "TYPE" -> {
+                    val raw = rawWords(text, toks.size)
+                    val words = if (raw != null) raw.drop(verbM.end) else after
+                    val clean = words.dropWhile { Norm.text(it) == "ليا" || Norm.text(it) == "لي" }
+                    return if (clean.isEmpty()) Cmd.Missing("شنو نكتب؟") else Cmd.Type(clean.joinToString(" "))
+                }
+                "SCROLL", "SWIPE" -> return Cmd.Scroll(dir ?: "DOWN", verb == "SWIPE")
+            }
+        }
+        if (dir != null && obj.isEmpty() && app == null && (verb == null || verb == "UP" || verb == "DOWN" || verb == "GO")) {
+            return Cmd.Scroll(dir, dir == "LEFT" || dir == "RIGHT")
+        }
+
         // WhatsApp message
         if (app != null && app.pkg.contains("whatsapp") && (verb == "SEND" || obj == "SMS")) {
             val q = leftovers(true).joinToString(" ")
             return if (q.isBlank()) Cmd.Missing("لمن نصيفط الرسالة؟") else Cmd.WhatsApp(q)
         }
 
+        // music keys
+        if (app == null) {
+            when (verb) {
+                "NEXT" -> return Cmd.Media("NEXT")
+                "PREV" -> return Cmd.Media("PREV")
+                "PAUSE" -> return Cmd.Media("PAUSE")
+                "PLAY" -> return Cmd.Media(if (obj.isEmpty() || obj == "MUSIC") "PLAY" else "PLAY_PAUSE")
+            }
+            if (obj == "MUSIC") {
+                return when {
+                    off -> Cmd.Media("PAUSE")
+                    verb == "UP" || verb == "DOWN" -> Cmd.Volume(verb, null)
+                    else -> Cmd.Media("PLAY")
+                }
+            }
+        }
+
         when (obj) {
             "FLASH" -> return Cmd.Torch(!off)
-            "WIFI", "BT", "DATA" -> return Cmd.Panel(obj, if (off) false else if (verb != null) true else null)
+            "WIFI", "BT", "DATA", "AIRPLANE", "HOTSPOT", "GPS" ->
+                return Cmd.Panel(obj, if (off) false else if (verb != null) true else null)
             "SETTINGS" -> return Cmd.Panel("SETTINGS", null)
+            "MUTE" -> return Cmd.Ringer(if (off) "NORMAL" else "SILENT")
+            "VIBRATE" -> return Cmd.Ringer(if (off) "NORMAL" else "VIBRATE")
+            "DND" -> return Cmd.Ringer(if (off) "DND_OFF" else "DND_ON")
             "VOLUME" -> {
                 val n = combine(numVals)
                 if (n != null) return Cmd.Volume("SET", toPct(n))
@@ -226,7 +324,6 @@ class Interpreter(dict: List<Word>, private val apps: List<AppInfo>) {
                     else -> Cmd.Missing("شحال بغيتي الصوت؟ قول مثلا خمسين")
                 }
             }
-            "MUTE" -> return Cmd.Volume("MUTE", null)
             "BRIGHT" -> {
                 val n = combine(numVals)
                 if (n != null) return Cmd.Brightness("SET", toPct(n))
@@ -271,7 +368,7 @@ class Interpreter(dict: List<Word>, private val apps: List<AppInfo>) {
             "TIME", "DATE", "BATTERY" -> return Cmd.Info(obj)
             "HOME", "BACK", "LOCK", "RECENTS", "SCREENSHOT", "NOTIF" -> return Cmd.Global(obj)
             "CAMERA" -> return Cmd.Camera
-            "YOUTUBE" -> return Cmd.Web(leftovers(false).joinToString(" "), true)
+            "YOUTUBE" -> return Cmd.Web(leftovers(false).dropWhile { it == "علي" }.joinToString(" "), true)
         }
 
         when (verb) {
@@ -284,7 +381,7 @@ class Interpreter(dict: List<Word>, private val apps: List<AppInfo>) {
                 return if (q.isBlank()) Cmd.Missing("لمن نصيفط الرسالة؟") else Cmd.Sms(q)
             }
             "SEARCH" -> {
-                val q = leftovers(false).joinToString(" ")
+                val q = leftovers(false).dropWhile { it == "علي" }.joinToString(" ")
                 return if (q.isBlank()) Cmd.Missing("على شنو نقلب؟") else Cmd.Web(q, false)
             }
         }

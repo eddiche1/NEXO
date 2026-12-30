@@ -2,6 +2,9 @@ package com.nexo.app
 
 import android.content.Context
 import android.content.Intent
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -92,21 +95,57 @@ class Listener(private val ctx: Context) {
         }
     }
 
-    suspend fun listen(timeoutMs: Long = 9000): List<String>? {
+    private val audio = ctx.getSystemService(AudioManager::class.java)
+    private var focus: AudioFocusRequest? = null
+
+    /** Ask other apps (music, reels) to pause while we listen, so the microphone hears only the user. */
+    private fun grabFocus() {
+        try {
+            val req = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+                .setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_ASSISTANT)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .build(),
+                )
+                .setOnAudioFocusChangeListener { }
+                .build()
+            audio.requestAudioFocus(req)
+            focus = req
+        } catch (e: Exception) {
+        }
+    }
+
+    private fun dropFocus() {
+        try {
+            focus?.let { audio.abandonAudioFocusRequest(it) }
+        } catch (e: Exception) {
+        }
+        focus = null
+    }
+
+    /** [quiet] = true: no vibration at the start (used for the wake-word loop). */
+    suspend fun listen(timeoutMs: Long = 9000, quiet: Boolean = false): List<String>? {
         if (!SpeechRecognizer.isRecognitionAvailable(ctx)) {
             NexoState.status.value = "التعرف على الصوت ما كاينش فهاد الهاتف"
             return null
         }
-        var r = once("ar-MA", timeoutMs)
-        if (r.error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED || r.error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE) {
-            r = once("ar", timeoutMs)
+        if (!quiet) grabFocus()
+        try {
+            var r = once("ar-MA", timeoutMs, quiet)
+            if (r.error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED || r.error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE) {
+                r = once("ar", timeoutMs, quiet)
+            }
+            return r.alts
+        } finally {
+            NexoState.listening.value = false
+            dropFocus()
         }
-        return r.alts
     }
 
     private class Heard(val alts: List<String>?, val error: Int)
 
-    private suspend fun once(lang: String, timeoutMs: Long): Heard {
+    private suspend fun once(lang: String, timeoutMs: Long, quiet: Boolean): Heard {
         val offline = !Actions.isOnline(ctx)
         return withTimeoutOrNull(timeoutMs + 4000) {
             suspendCancellableCoroutine<Heard> { cont ->
@@ -115,6 +154,10 @@ class Listener(private val ctx: Context) {
                 sr.setRecognitionListener(object : RecognitionListener {
                     override fun onReadyForSpeech(params: Bundle?) {
                         NexoState.status.value = "كنسمعك..."
+                        if (!quiet) {
+                            NexoState.listening.value = true
+                            Haptics.tick(ctx)
+                        }
                     }
 
                     override fun onBeginningOfSpeech() {}

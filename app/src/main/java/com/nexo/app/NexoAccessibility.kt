@@ -8,8 +8,8 @@ import android.view.accessibility.AccessibilityEvent
 import androidx.core.content.ContextCompat
 
 /**
- * Lets NEXO (1) press Home/Back/Lock/Screenshot for you and
- * (2) notice a double press on the Volume-Up button, which wakes NEXO.
+ * Lets NEXO (1) press Home/Back/Lock/Screenshot, (2) tap, scroll and type on other apps' screens,
+ * (3) look at the screen for auto reels and (4) notice a double press on Volume-Up, which wakes NEXO.
  */
 class NexoAccessibility : AccessibilityService() {
 

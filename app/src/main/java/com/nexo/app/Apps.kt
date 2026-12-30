@@ -52,6 +52,18 @@ object Apps {
         listOf("com.miui.securitycenter", "security") to listOf("الامان", "سيكيوريتي"),
     )
 
+    /** Dictionary apps carry either a package name or an English app name ("WhatsApp", "CapCut"). */
+    private fun aliasMatches(t: String, label: String, pkg: String): Boolean {
+        if (t == pkg) return true
+        if (t.contains('.')) return false
+        val tl = t.lowercase()
+        val ll = label.lowercase()
+        val pl = pkg.lowercase()
+        if (ll == tl || pl.endsWith(".$tl")) return true
+        if (tl == "google") return false
+        return tl.length >= 6 && (ll.contains(tl) || pl.contains(tl))
+    }
+
     fun load(ctx: Context, userAliases: List<Word>): List<AppInfo> {
         val pm = ctx.packageManager
         val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
@@ -69,7 +81,7 @@ object Apps {
             for ((hints, arabic) in seeded) {
                 if (hints.any { hay.contains(it) }) names.addAll(arabic)
             }
-            for (a in userAliases) if (a.k == K.APP && a.t == ai.packageName) names.add(a.w)
+            for (a in userAliases) if (a.k == K.APP && aliasMatches(a.t, label, ai.packageName)) names.add(a.w)
             val tokenised = names.map { Norm.tokens(it) }.filter { it.isNotEmpty() }
             val keys = tokenised.map { Norm.key(it) }.filter { it.length >= 2 }
             list.add(AppInfo(label, ai.packageName, ai.name, tokenised, keys))
